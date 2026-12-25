@@ -1,0 +1,33 @@
+{% extends "game/base.html" %}
+{% load static %}
+
+{% block title %}Leaderboard - Math Game{% endblock %}
+
+{% block content %}
+<h1 class="h2">Leaderboard</h1>
+
+<div id="summary"></div>
+
+<div class="btn-group mb-3" role="group" aria-label="Leaderboard view">
+    <button id="tab-daily" type="button" class="btn btn-outline-primary active">Today</button>
+    <button id="tab-alltime" type="button" class="btn btn-outline-primary">All time</button>
+</div>
+
+<div class="board-wrap">
+    <table class="table table-hover align-middle leaderboard">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th id="score-head">Score</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody id="board"></tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'game/dashboard.js' %}"></script>
+{% endblock %}
